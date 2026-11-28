@@ -133,3 +133,5 @@ Pets.Item.sticky_cat.Name,Sticky Cat,Pet name,,Sticky Cat,Стикер-коти�
 Pets.Item.stapler_dino.Name,Stapler Dino,Pet name,,Stapler Dino,Степлер-динозавр
 Pets.Item.compass_dragon.Name,Compass Dragon,Pet name,,Compass Dragon,Циркуль-дракон
 Settings.ShowPets,Other pets,Settings row: show the pets of other players,,Other pets,Питомцы других
+Club.PlotSign,{name}'s Club,Sign above a club plot with its owner,,{name}'s Club,Клуб: {name}
+Club.PlotFree,Free plot,Sign above an unclaimed club plot,,Free plot,Свободный участок

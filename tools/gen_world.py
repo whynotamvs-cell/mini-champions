@@ -800,6 +800,19 @@ def build_hub(desk, keys):
         p["properties"]["CFrame"]["CFrame"]["orientation"] = YAW_90
         plots.append(p)
     children.append(folder("Plots", plots))
+    # Every plot gets a glowing border (the client tints it by how much of the club is built) and
+    # four corner posts, and a sign anchor above the back edge (the client writes the owner's name).
+    ring = []
+    for i, (px, pz) in enumerate(PLOT_POSITIONS, start=1):
+        top = PLOT_TOP + 0.2
+        for k, (size, ox, oz) in enumerate(
+            (((24.0, 0.3, 0.8), 0, -11.6), ((24.0, 0.3, 0.8), 0, 11.6), ((0.8, 0.3, 24.0), -11.6, 0), ((0.8, 0.3, 24.0), 11.6, 0))
+        ):
+            ring.append(part(f"PlotRing{i}_{k + 1}", size, (px + ox, top, pz + oz), [0.35, 0.65, 1.0], center=True, collide=False, query=False, material="Neon", attrs={"RingFor": i}))
+        for k, (ox, oz) in enumerate(((-12, -12), (12, -12), (-12, 12), (12, 12))):
+            ring.append(prop_block(f"PlotPost{i}_{k + 1}", (1.2, 3.2, 1.2), px + ox, PLOT_TOP, pz + oz, COLORS["post"], collide=False))
+        ring.append(part(f"PlotSign{i}", (1, 1, 1), (px - 12.5, PLOT_TOP + 10, pz), [1, 1, 1], center=True, collide=False, query=False, transparency=1.0, attrs={"FxKind": "PlotSign", "RingFor": i}))
+    children.append(folder("PlotDecor", ring))
 
     # Guide trails from the hub to the two start stairs, and a beacon above each start pad.
     for name, color, z in (("DeskTrail", "start", -40), ("KeysTrail", "keys_start", 40)):
@@ -1355,6 +1368,41 @@ def build_upgrades():
     cup.append(block("TowerFlagPole", (0.2, 2.5, 0.2), 9.0, 17.4, 7.5, COLORS["post"], collide=False))
     cup.append(block("TowerFlag", (2.4, 1.4, 0.15), 10.2, 18.6, 7.5, COLORS["gold"], collide=False))
     pencil_cup_tower = model("pencil_cup_tower", cup)
+
+    # --- Extra detail on every upgrade: stickers, string lights, cushions, glowing stars ---------------
+    def neon(name, size, x, y, z, color, **attrs):
+        node = part(name, size, (x, y, z), color, center=True, collide=False, query=False, material="Neon", attrs=attrs or None)
+        return node
+
+    note_colors = [COLORS["note"], COLORS["note_alt"], [1.0, 0.65, 0.75], [0.6, 0.8, 1.0]]
+    for n in range(6):
+        sticky_banner["children"].append(
+            part(f"Sticker{n + 1}", (1.1, 1.1, 0.05), (-3.4 + n * 1.36, 7.5 + (0.3 if n % 2 else -0.3), -9.82), note_colors[n % 4], center=True, collide=False, query=False)
+        )
+    sticky_banner["children"].append(neon("BannerGlow", (8.4, 0.15, 0.1), 0, 9.05, -10, [1.0, 0.85, 0.3]))
+
+    for i in range(11):
+        fence_x = -10 + i * 2
+        pencil_fence["children"].append(neon(f"Bulb{i + 1}", (0.45, 0.45, 0.45), fence_x, 4.2 + (0.35 if i % 2 else 0.0), 11, [[1.0, 0.45, 0.5], [0.5, 0.9, 1.0], [1.0, 0.9, 0.4], [0.6, 1.0, 0.6]][i % 4]))
+
+    for n, x in enumerate((-5, 4), start=1):
+        eraser_benches["children"].append(part(f"Cushion{n}", (3.4, 0.5, 1.8), (x, 1.8 + 0.25, 4), COLORS["book_alt"], center=True, collide=False, query=False))
+        eraser_benches["children"].append(part(f"Pillow{n}", (1.1, 1.1, 0.6), (x + 1.4, 2.5, 4), COLORS["finish"], center=True, collide=False, query=False))
+
+    book_stand["children"].append(neon("FlagStar", (1.4, 1.4, 0.2), 9.5, 8.9, -5, [1.0, 0.85, 0.3], Spin=60))
+    book_stand["children"].append(neon("StandGlow", (5.6, 0.12, 5.0), 9.5, 0.06, -5, [1.0, 0.7, 0.3]))
+
+    ruler_scoreboard["children"].append(neon("PanelGlow", (0.12, 0.2, 5.4), -10.0, 8.2, 0, [0.4, 0.8, 1.0]))
+    ruler_scoreboard["children"].append(neon("PanelGlowLow", (0.12, 0.2, 5.4), -10.0, 4.3, 0, [0.4, 0.8, 1.0]))
+
+    for n, (x, color) in enumerate(((-3, "gold"), (0, "silver"), (3, "bronze")), start=1):
+        paperclip_trophies["children"].append(neon(f"TrophyStar{n}", (0.7, 0.7, 0.15), x, 7.4, -6, COLORS[color], Spin=90))
+        paperclip_trophies["children"].append(part(f"Plate{n}", (1.4, 0.3, 0.1), (x, 3.9, -5.1), COLORS["dark"], center=True, collide=False, query=False))
+
+    lamp_floodlight["children"].append(neon("BulbRing", (3.0, 0.15, 2.4), -7.8, 8.55, -8, [1.0, 0.95, 0.7]))
+
+    pencil_cup_tower["children"].append(neon("TowerStar", (1.2, 1.2, 0.2), 9.0, 20.6, 7.5, [1.0, 0.85, 0.3], Spin=70))
+    pencil_cup_tower["children"].append(neon("CupBand", (5.1, 0.35, 5.1), 9, 2.2, 7.5, [0.4, 0.8, 1.0]))
 
     return model(
         "ClubUpgrades",
