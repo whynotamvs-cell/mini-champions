@@ -154,6 +154,356 @@
             "CanQuery": true,
             "Transparency": 0.0
           }
+        },
+        {
+          "name": "Sticker1",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              1.1,
+              1.1,
+              0.05
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -3.4,
+                  7.2,
+                  -9.82
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              1.0,
+              0.92,
+              0.42
+            ],
+            "Material": "SmoothPlastic",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "Sticker2",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              1.1,
+              1.1,
+              0.05
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -2.04,
+                  7.8,
+                  -9.82
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              0.6,
+              0.9,
+              0.62
+            ],
+            "Material": "SmoothPlastic",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "Sticker3",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              1.1,
+              1.1,
+              0.05
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -0.6799999999999997,
+                  7.2,
+                  -9.82
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              1.0,
+              0.65,
+              0.75
+            ],
+            "Material": "SmoothPlastic",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "Sticker4",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              1.1,
+              1.1,
+              0.05
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0.6800000000000002,
+                  7.8,
+                  -9.82
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              0.6,
+              0.8,
+              1.0
+            ],
+            "Material": "SmoothPlastic",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "Sticker5",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              1.1,
+              1.1,
+              0.05
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  2.0400000000000005,
+                  7.2,
+                  -9.82
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              1.0,
+              0.92,
+              0.42
+            ],
+            "Material": "SmoothPlastic",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "Sticker6",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              1.1,
+              1.1,
+              0.05
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  3.400000000000001,
+                  7.8,
+                  -9.82
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              0.6,
+              0.9,
+              0.62
+            ],
+            "Material": "SmoothPlastic",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "BannerGlow",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              8.4,
+              0.15,
+              0.1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0,
+                  9.05,
+                  -10
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              1.0,
+              0.85,
+              0.3
+            ],
+            "Material": "Neon",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
         }
       ]
     },
@@ -1960,6 +2310,556 @@
             "CanQuery": true,
             "Transparency": 0.0
           }
+        },
+        {
+          "name": "Bulb1",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              0.45,
+              0.45,
+              0.45
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -10,
+                  4.2,
+                  11
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              1.0,
+              0.45,
+              0.5
+            ],
+            "Material": "Neon",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "Bulb2",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              0.45,
+              0.45,
+              0.45
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -8,
+                  4.55,
+                  11
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              0.5,
+              0.9,
+              1.0
+            ],
+            "Material": "Neon",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "Bulb3",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              0.45,
+              0.45,
+              0.45
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -6,
+                  4.2,
+                  11
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              1.0,
+              0.9,
+              0.4
+            ],
+            "Material": "Neon",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "Bulb4",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              0.45,
+              0.45,
+              0.45
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -4,
+                  4.55,
+                  11
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              0.6,
+              1.0,
+              0.6
+            ],
+            "Material": "Neon",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "Bulb5",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              0.45,
+              0.45,
+              0.45
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -2,
+                  4.2,
+                  11
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              1.0,
+              0.45,
+              0.5
+            ],
+            "Material": "Neon",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "Bulb6",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              0.45,
+              0.45,
+              0.45
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0,
+                  4.55,
+                  11
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              0.5,
+              0.9,
+              1.0
+            ],
+            "Material": "Neon",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "Bulb7",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              0.45,
+              0.45,
+              0.45
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  2,
+                  4.2,
+                  11
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              1.0,
+              0.9,
+              0.4
+            ],
+            "Material": "Neon",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "Bulb8",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              0.45,
+              0.45,
+              0.45
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  4,
+                  4.55,
+                  11
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              0.6,
+              1.0,
+              0.6
+            ],
+            "Material": "Neon",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "Bulb9",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              0.45,
+              0.45,
+              0.45
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  6,
+                  4.2,
+                  11
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              1.0,
+              0.45,
+              0.5
+            ],
+            "Material": "Neon",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "Bulb10",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              0.45,
+              0.45,
+              0.45
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  8,
+                  4.55,
+                  11
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              0.5,
+              0.9,
+              1.0
+            ],
+            "Material": "Neon",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "Bulb11",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              0.45,
+              0.45,
+              0.45
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  10,
+                  4.2,
+                  11
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              1.0,
+              0.9,
+              0.4
+            ],
+            "Material": "Neon",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
         }
       ]
     },
@@ -2164,6 +3064,206 @@
             "CanCollide": true,
             "CanTouch": false,
             "CanQuery": true,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "Cushion1",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              3.4,
+              0.5,
+              1.8
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -5,
+                  2.05,
+                  4
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              0.25,
+              0.58,
+              0.72
+            ],
+            "Material": "SmoothPlastic",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "Pillow1",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              1.1,
+              1.1,
+              0.6
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -3.6,
+                  2.5,
+                  4
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              1.0,
+              0.78,
+              0.2
+            ],
+            "Material": "SmoothPlastic",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "Cushion2",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              3.4,
+              0.5,
+              1.8
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  4,
+                  2.05,
+                  4
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              0.25,
+              0.58,
+              0.72
+            ],
+            "Material": "SmoothPlastic",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "Pillow2",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              1.1,
+              1.1,
+              0.6
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  5.4,
+                  2.5,
+                  4
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              1.0,
+              0.78,
+              0.2
+            ],
+            "Material": "SmoothPlastic",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
             "Transparency": 0.0
           }
         }
@@ -2470,6 +3570,113 @@
             "CanCollide": false,
             "CanTouch": false,
             "CanQuery": true,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "FlagStar",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              1.4,
+              1.4,
+              0.2
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  9.5,
+                  8.9,
+                  -5
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              1.0,
+              0.85,
+              0.3
+            ],
+            "Material": "Neon",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0,
+            "Attributes": {
+              "Attributes": {
+                "Spin": {
+                  "Float64": 60.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "StandGlow",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              5.6,
+              0.12,
+              5.0
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  9.5,
+                  0.06,
+                  -5
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              1.0,
+              0.7,
+              0.3
+            ],
+            "Material": "Neon",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
             "Transparency": 0.0
           }
         }
@@ -3228,6 +4435,106 @@
             "CanQuery": true,
             "Transparency": 0.0
           }
+        },
+        {
+          "name": "PanelGlow",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              0.12,
+              0.2,
+              5.4
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -10.0,
+                  8.2,
+                  0
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              0.4,
+              0.8,
+              1.0
+            ],
+            "Material": "Neon",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "PanelGlowLow",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              0.12,
+              0.2,
+              5.4
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -10.0,
+                  4.3,
+                  0
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              0.4,
+              0.8,
+              1.0
+            ],
+            "Material": "Neon",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
         }
       ]
     },
@@ -3834,6 +5141,327 @@
             "CanQuery": true,
             "Transparency": 0.0
           }
+        },
+        {
+          "name": "TrophyStar1",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              0.7,
+              0.7,
+              0.15
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -3,
+                  7.4,
+                  -6
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              1.0,
+              0.8,
+              0.2
+            ],
+            "Material": "Neon",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0,
+            "Attributes": {
+              "Attributes": {
+                "Spin": {
+                  "Float64": 90.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Plate1",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              1.4,
+              0.3,
+              0.1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -3,
+                  3.9,
+                  -5.1
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              0.2,
+              0.21,
+              0.27
+            ],
+            "Material": "SmoothPlastic",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "TrophyStar2",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              0.7,
+              0.7,
+              0.15
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0,
+                  7.4,
+                  -6
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              0.82,
+              0.86,
+              0.92
+            ],
+            "Material": "Neon",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0,
+            "Attributes": {
+              "Attributes": {
+                "Spin": {
+                  "Float64": 90.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Plate2",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              1.4,
+              0.3,
+              0.1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  0,
+                  3.9,
+                  -5.1
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              0.2,
+              0.21,
+              0.27
+            ],
+            "Material": "SmoothPlastic",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "TrophyStar3",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              0.7,
+              0.7,
+              0.15
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  3,
+                  7.4,
+                  -6
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              0.8,
+              0.5,
+              0.25
+            ],
+            "Material": "Neon",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0,
+            "Attributes": {
+              "Attributes": {
+                "Spin": {
+                  "Float64": 90.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Plate3",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              1.4,
+              0.3,
+              0.1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  3,
+                  3.9,
+                  -5.1
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              0.2,
+              0.21,
+              0.27
+            ],
+            "Material": "SmoothPlastic",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
         }
       ]
     },
@@ -4108,6 +5736,56 @@
               }
             }
           ]
+        },
+        {
+          "name": "BulbRing",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              3.0,
+              0.15,
+              2.4
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  -7.8,
+                  8.55,
+                  -8
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              1.0,
+              0.95,
+              0.7
+            ],
+            "Material": "Neon",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0
+          }
         }
       ]
     },
@@ -5012,6 +6690,113 @@
             "CanCollide": false,
             "CanTouch": false,
             "CanQuery": true,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "name": "TowerStar",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              1.2,
+              1.2,
+              0.2
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  9.0,
+                  20.6,
+                  7.5
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              1.0,
+              0.85,
+              0.3
+            ],
+            "Material": "Neon",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
+            "Transparency": 0.0,
+            "Attributes": {
+              "Attributes": {
+                "Spin": {
+                  "Float64": 70.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "CupBand",
+          "className": "Part",
+          "properties": {
+            "Anchored": true,
+            "Size": [
+              5.1,
+              0.35,
+              5.1
+            ],
+            "CFrame": {
+              "CFrame": {
+                "position": [
+                  9,
+                  2.2,
+                  7.5
+                ],
+                "orientation": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            },
+            "Color": [
+              0.4,
+              0.8,
+              1.0
+            ],
+            "Material": "Neon",
+            "TopSurface": "Smooth",
+            "BottomSurface": "Smooth",
+            "CanCollide": false,
+            "CanTouch": false,
+            "CanQuery": false,
             "Transparency": 0.0
           }
         }

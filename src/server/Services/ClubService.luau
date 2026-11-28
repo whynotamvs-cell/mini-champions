@@ -77,6 +77,7 @@ local function assignPlot(player: Player, upgradesOwned: number)
 			owners[index] = player
 			plotOf[player] = index
 			plots[index]:SetAttribute("OwnerUserId", player.UserId)
+			plots[index]:SetAttribute("UpgradesOwned", upgradesOwned)
 			for i = 1, upgradesOwned do
 				placeUpgrade(player, i)
 			end
@@ -92,6 +93,7 @@ local function releasePlot(player: Player)
 	if index then
 		owners[index] = nil
 		plots[index]:SetAttribute("OwnerUserId", nil)
+		plots[index]:SetAttribute("UpgradesOwned", 0)
 	end
 	plotOf[player] = nil
 end
@@ -133,6 +135,10 @@ function ClubService:Purchase(player: Player, index: number): PurchaseResponse
 		TelemetryService:Economy(player, "Source", result.levelUpStars, result.balance, "Gameplay", "level_up")
 	end
 	placeUpgrade(player, index)
+	local plotIndex = plotOf[player]
+	if plotIndex then
+		plots[plotIndex]:SetAttribute("UpgradesOwned", index)
+	end
 	ClubService.Purchased:Fire(player, index)
 	return { ok = true, index = index }
 end

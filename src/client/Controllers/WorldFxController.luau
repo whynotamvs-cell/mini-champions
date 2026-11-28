@@ -6,6 +6,8 @@
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
+local Players = game:GetService("Players")
+local Debris = game:GetService("Debris")
 local Juice = require(script.Parent.Parent.UI.Juice)
 local LocalizationController = require(script.Parent.LocalizationController)
 
@@ -235,6 +237,130 @@ local function buildTrophy(anchor: BasePart)
 	poseTrophy(0)
 end
 
+-- Club plots: a glowing border that warms up as the club is built, an owner sign, and a burst of
+-- confetti where a new upgrade appears. All client-side; the server only sets plot attributes.
+type PlotUi = { plot: BasePart, rings: { BasePart }, label: TextLabel }
+
+local plotUis: { [number]: PlotUi } = {}
+local plotRings: { [number]: { BasePart } } = {}
+local clubStartedAt = os.clock()
+
+local RING_FREE = Color3.fromRGB(80, 100, 150)
+local RING_STAGE_FROM = { 1, 4, 7, 8 }
+local RING_STAGE_COLOR = {
+	Color3.fromRGB(90, 170, 255),
+	Color3.fromRGB(80, 220, 120),
+	Color3.fromRGB(255, 150, 50),
+	Color3.fromRGB(255, 205, 60),
+}
+
+local function ringColor(owner: number?, owned: number): Color3
+	if owner == nil then
+		return RING_FREE
+	end
+	local color = RING_STAGE_COLOR[1]
+	for i, from in RING_STAGE_FROM do
+		if owned >= from then
+			color = RING_STAGE_COLOR[i]
+		end
+	end
+	return color
+end
+
+local function refreshPlot(ui: PlotUi)
+	local owner = ui.plot:GetAttribute("OwnerUserId")
+	local ownerId = if type(owner) == "number" then owner else nil
+	local owned = tonumber(ui.plot:GetAttribute("UpgradesOwned")) or 0
+	local color = ringColor(ownerId, owned)
+	for _, ring in ui.rings do
+		ring.Color = color
+	end
+	if ownerId then
+		local player = Players:GetPlayerByUserId(ownerId)
+		ui.label.Text = L("Club.PlotSign", { name = if player then player.DisplayName else "?" })
+	else
+		ui.label.Text = L("Club.PlotFree")
+	end
+end
+
+local function confettiAt(position: Vector3)
+	if Juice.isReducedMotion() then
+		return
+	end
+	local anchor = Instance.new("Part")
+	anchor.Anchored = true
+	anchor.CanCollide = false
+	anchor.CanQuery = false
+	anchor.CanTouch = false
+	anchor.Transparency = 1
+	anchor.Size = Vector3.new(1, 1, 1)
+	anchor.Position = position
+	anchor.Parent = Workspace
+	local emitter = Instance.new("ParticleEmitter")
+	emitter.Enabled = false
+	emitter.LightEmission = 0.7
+	emitter.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 220, 90)),
+		ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 120, 190)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(110, 190, 255)),
+	})
+	emitter.Lifetime = NumberRange.new(1, 1.8)
+	emitter.Speed = NumberRange.new(14, 28)
+	emitter.SpreadAngle = Vector2.new(180, 180)
+	emitter.Acceleration = Vector3.new(0, -22, 0)
+	emitter.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1.1), NumberSequenceKeypoint.new(1, 0.2) })
+	emitter.Rotation = NumberRange.new(0, 360)
+	emitter.RotSpeed = NumberRange.new(-200, 200)
+	emitter.Parent = anchor
+	emitter:Emit(50)
+	Debris:AddItem(anchor, 3)
+end
+
+local function setupPlotSign(anchor: BasePart)
+	local index = anchor:GetAttribute("RingFor")
+	if type(index) ~= "number" then
+		return
+	end
+	local gui = Instance.new("BillboardGui")
+	gui.Size = UDim2.fromOffset(260, 44)
+	gui.AlwaysOnTop = false
+	gui.MaxDistance = 110
+	gui.Adornee = anchor
+	gui.Parent = anchor
+	local label = Instance.new("TextLabel")
+	label.Size = UDim2.fromScale(1, 1)
+	label.BackgroundTransparency = 1
+	label.Font = Enum.Font.FredokaOne
+	label.TextScaled = true
+	label.AutoLocalize = false
+	label.TextColor3 = Color3.new(1, 1, 1)
+	label.TextStrokeColor3 = Color3.fromRGB(18, 20, 50)
+	label.TextStrokeTransparency = 0.2
+	label.Parent = gui
+	local deskWorld = Workspace:FindFirstChild("DeskWorld")
+	local plots = deskWorld and deskWorld:FindFirstChild("Plots")
+	local plot = plots and plots:FindFirstChild(`Plot{index}`)
+	if plot == nil or not plot:IsA("BasePart") then
+		return
+	end
+	local ui: PlotUi = { plot = plot, rings = plotRings[index] or {}, label = label }
+	plotUis[index] = ui
+	plot:GetAttributeChangedSignal("OwnerUserId"):Connect(function()
+		refreshPlot(ui)
+	end)
+	plot:GetAttributeChangedSignal("UpgradesOwned"):Connect(function()
+		refreshPlot(ui)
+	end)
+	-- A new upgrade model appears as a child of the plot: celebrate it (not the ones present at load).
+	plot.ChildAdded:Connect(function(child)
+		if child:IsA("Model") and os.clock() - clubStartedAt > 6 then
+			local pivot: CFrame = (child :: Model):GetPivot()
+			confettiAt(pivot.Position + Vector3.new(0, 4, 0))
+		end
+	end)
+	refreshPlot(ui)
+end
+
 local function dress(instance: Instance)
 	if not instance:IsA("BasePart") then
 		return
@@ -247,6 +373,13 @@ local function dress(instance: Instance)
 		sparkles(instance)
 	elseif kind == "Trophy" then
 		buildTrophy(instance)
+	elseif kind == "PlotSign" then
+		task.defer(setupPlotSign, instance)
+	end
+	local ringFor = instance:GetAttribute("RingFor")
+	if type(ringFor) == "number" and kind == nil and string.find(instance.Name, "^PlotRing") then
+		plotRings[ringFor] = plotRings[ringFor] or {}
+		table.insert(plotRings[ringFor], instance :: BasePart)
 	end
 	local speed = instance:GetAttribute("Spin")
 	if type(speed) == "number" then
@@ -261,6 +394,11 @@ end
 
 function WorldFxController:Init()
 	LocalizationController.Changed:Connect(refreshTexts)
+	LocalizationController.Changed:Connect(function()
+		for _, ui in plotUis do
+			refreshPlot(ui)
+		end
+	end)
 end
 
 function WorldFxController:Start()
