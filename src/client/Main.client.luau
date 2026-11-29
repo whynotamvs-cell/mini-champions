@@ -23,6 +23,7 @@ local CONTROLLER_ORDER: { string } = {
 	"RecordsController",
 	"ShopController",
 	"PetsMenuController",
+	"HotbarController",
 	"PetController",
 	"FallController",
 	"SettingsController",

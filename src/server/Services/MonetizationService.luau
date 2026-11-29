@@ -20,8 +20,8 @@ local ObstacleDash = require(script.Parent.Minigames.ObstacleDash)
 
 local MonetizationService = {}
 
-local DEFAULT_JUMP_HEIGHT = 7.2 -- R15 default; Spring Boots replace it
 local RECEIPT_WAIT_SEC = 10
+local BOOT_LIFT = 0.7 -- studs the spring boots add under each foot
 local PASS_RECHECKS = 3
 
 local TRAIL_NAME = "ShopTrail"
@@ -42,7 +42,58 @@ local function sequenceFor(itemId: string, color: { number }?): ColorSequence
 	return ColorSequence.new(Color3.fromRGB(c[1], c[2], c[3]))
 end
 
--- Jump height and trail follow the saved data. Safe to call any time; replaces what was there.
+-- Visible spring boots under both feet while the boots are on (everybody sees them): a disc, a coil of
+-- rings and a red pad, welded to the foot so they follow every step. Massless and non-colliding.
+local function applyBoots(character: Model, on: boolean)
+	for _, name in { "LeftFoot", "RightFoot" } do
+		local foot = character:FindFirstChild(name)
+		if foot and foot:IsA("BasePart") then
+			local old = foot:FindFirstChild("SpringBoot")
+			if old then
+				old:Destroy()
+			end
+			if on then
+				local boot = Instance.new("Model")
+				boot.Name = "SpringBoot"
+				local base = foot.CFrame * CFrame.new(0, -foot.Size.Y / 2, 0)
+				local function piece(shapeSize: Vector3, offsetY: number, color: Color3, material: Enum.Material)
+					local part = Instance.new("Part")
+					part.Shape = Enum.PartType.Cylinder
+					part.Size = shapeSize
+					part.Color = color
+					part.Material = material
+					part.CanCollide = false
+					part.CanQuery = false
+					part.CanTouch = false
+					part.Massless = true
+					part.CastShadow = false
+					part.TopSurface = Enum.SurfaceType.Smooth
+					part.BottomSurface = Enum.SurfaceType.Smooth
+					part.CFrame = base * CFrame.new(0, offsetY, 0) * CFrame.Angles(0, 0, math.rad(90))
+					part.Parent = boot
+					local weld = Instance.new("WeldConstraint")
+					weld.Part0 = foot
+					weld.Part1 = part
+					weld.Parent = part
+				end
+				-- cylinders have their axis on X; Size = (height, diameter, diameter)
+				piece(Vector3.new(0.15, 1.5, 1.5), -0.08, Color3.fromRGB(255, 205, 60), Enum.Material.Metal)
+				for i = 1, 2 do
+					piece(
+						Vector3.new(0.08, 1.0, 1.0),
+						-0.08 - i * 0.17,
+						Color3.fromRGB(215, 220, 235),
+						Enum.Material.Metal
+					)
+				end
+				piece(Vector3.new(0.16, 1.5, 1.5), -0.58, Color3.fromRGB(235, 70, 80), Enum.Material.SmoothPlastic)
+				boot.Parent = foot
+			end
+		end
+	end
+end
+
+-- Jump power, spring boots and trail follow the saved data. Safe to call any time; replaces what was there.
 local function applyEffects(player: Player)
 	local data = PlayerDataService:Get(player)
 	local character = player.Character
@@ -50,11 +101,20 @@ local function applyEffects(player: Player)
 		return
 	end
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	local springOn = data.Shop.SpringOn and data.Shop.SpringBoots
 	if humanoid then
-		humanoid.JumpHeight = if data.Shop.SpringOn and data.Shop.SpringBoots
-			then Shop.SpringJumpHeight
-			else DEFAULT_JUMP_HEIGHT
+		-- Humanoids jump by JumpPower unless UseJumpPower is off, so set the power (JumpHeight alone did nothing).
+		humanoid.UseJumpPower = true
+		humanoid.JumpPower = if springOn then Shop.SpringJumpPower else Shop.DefaultJumpPower
+		-- The boots lengthen the legs: lift the body by their height so they stand on the floor, not in it.
+		local base = humanoid:GetAttribute("BaseHipHeight")
+		if type(base) ~= "number" then
+			base = humanoid.HipHeight
+			humanoid:SetAttribute("BaseHipHeight", base)
+		end
+		humanoid.HipHeight = (base :: number) + (if springOn then BOOT_LIFT else 0)
 	end
+	applyBoots(character, springOn)
 	local root = character:FindFirstChild("HumanoidRootPart")
 	if root == nil or not root:IsA("BasePart") then
 		return

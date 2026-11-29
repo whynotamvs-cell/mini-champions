@@ -70,6 +70,10 @@ Shop.ById = table.freeze(ById)
 
 -- Jump height of a player with Spring Boots on (R15 default is 7.2).
 Shop.SpringJumpHeight = 15
+-- The same jump as a JumpPower (power = sqrt(2 * gravity * height) = sqrt(2 * 196.2 * 15) = 76.7). Humanoids
+-- use JumpPower by default (UseJumpPower), so JumpHeight alone changes nothing.
+Shop.SpringJumpPower = 77
+Shop.DefaultJumpPower = 50
 -- Most unused skips a player can hold.
 Shop.MaxSkipTokens = 99
 -- Equip ids that clear a slot.
