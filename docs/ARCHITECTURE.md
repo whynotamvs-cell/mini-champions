@@ -293,7 +293,7 @@ Finished ──валидация провалена──► Rejected  (без 
 
 Покупки идут через `MarketplaceService`: клиент вызывает `PromptProductPurchase` / `PromptGamePassPurchase`, а сервер выдаёт товар только в `ProcessReceipt` (Developer Products) и по проверке `UserOwnsGamePassAsync` (пружинка). Чек идемпотентен: `grantId = "shop:<PurchaseId>"` в `RecentGrants`; повторный чек подтверждается без повторной выдачи; профиль сохраняется (`SaveNow`) до ответа `PurchaseGranted`. Пока `RobloxId` предмета равен 0 в `Config/Shop.luau`, предмет показан как «Скоро» и не продаётся.
 
-Помощь (`UseSkip`, пружинка) помечает забег `assisted` (`DashRun.markAssisted`): забег можно закончить, но результат — `Rejected("assisted")`: без медали, рекорда, наград и записи в таблицу. Пружинка применяется сервером (`Humanoid.JumpHeight`); следы — `Trail` на `HumanoidRootPart`, виден всем; эффект финиша рисует клиент по надетому предмету (только косметика).
+Помощь (`UseSkip`, пружинка) помечает забег `assisted` (`DashRun.markAssisted`): забег можно закончить, но результат — `Rejected("assisted")`: без медали, рекорда, наград и записи в таблицу. Пружинка применяется сервером (`Humanoid.JumpPower`, ботинки на `LeftFoot`/`RightFoot`); следы — `Trail` на `HumanoidRootPart`, виден всем; эффект финиша рисует клиент по надетому предмету (только косметика).
 
 ### 8.3. Античит (без ложных наказаний)
 

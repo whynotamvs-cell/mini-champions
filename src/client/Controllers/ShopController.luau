@@ -11,7 +11,6 @@ local Shop = require(ReplicatedStorage.Shared.Config.Shop)
 local Components = require(script.Parent.Parent.UI.Components)
 local Juice = require(script.Parent.Parent.UI.Juice)
 local Net = require(script.Parent.Parent.Net)
-local DashController = require(script.Parent.DashController)
 local DataController = require(script.Parent.DataController)
 local LocalizationController = require(script.Parent.LocalizationController)
 local UIController = require(script.Parent.UIController)
@@ -22,7 +21,6 @@ local ShopController = {}
 
 type Ui = {
 	open: TextButton,
-	skip: TextButton,
 	frame: Frame,
 	title: TextLabel,
 	note: TextLabel,
@@ -33,7 +31,6 @@ type Ui = {
 local ROW_HEIGHT = 54
 
 local ui: Ui? = nil
-local running = false
 local rows: { [string]: { frame: Frame, name: TextLabel, action: TextButton } } = {}
 
 local function snapshot()
@@ -105,9 +102,6 @@ local function render()
 	u.title.Text = L("Shop.Title")
 	u.note.Text = L("Shop.Note")
 	u.close.Text = L("UI.Close")
-	local tokens = if data then data.Shop.SkipTokens else 0
-	u.skip.Visible = running
-	u.skip.Text = L("Shop.Skip.Button", { count = tokens })
 	for _, item in Shop.Items do
 		local row = rows[item.Id]
 		if row then
@@ -164,28 +158,6 @@ local function build(canvas: Frame): Ui
 	}, function()
 		ShopController:Toggle()
 	end)
-	local skip = Components.button({
-		Name = "SkipButton",
-		Size = UDim2.fromOffset(170, 52),
-		Position = UDim2.new(0.5, 0, 1, -12),
-		AnchorPoint = Vector2.new(0.5, 1),
-		BackgroundColor3 = Components.Theme.Good,
-		Visible = false,
-		ZIndex = 20,
-		Parent = canvas,
-	}, function()
-		local data = snapshot()
-		if data and data.Shop.SkipTokens > 0 then
-			Net.fireServer("UseSkip")
-		else
-			local item = Shop.ById.skip
-			if item.RobloxId == 0 then
-				UIController:Toast("Shop.Skip.None")
-			else
-				prompt(item)
-			end
-		end
-	end)
 	local frame = Components.panel({
 		Name = "ShopMenu",
 		Size = UDim2.fromOffset(500, 340),
@@ -237,26 +209,29 @@ local function build(canvas: Frame): Ui
 	for order, item in Shop.Items do
 		buildRow(list, item, order)
 	end
-	return { open = open, skip = skip, frame = frame, title = title, note = note, list = list, close = close }
+	return { open = open, frame = frame, title = title, note = note, list = list, close = close }
 end
 
 function ShopController:Init()
 	DataController.Changed:Connect(render)
 	LocalizationController.Changed:Connect(render)
-	DashController.Event:Connect(function(event)
-		local kind = event.kind
-		if kind == "start" then
-			running = true
-		elseif kind == "finish" or kind == "abandon" or kind == "cancel" then
-			running = false
-		end
-		render()
-	end)
 end
 
 function ShopController:Start()
 	ui = build(UIController:GetCanvas())
 	render()
+end
+
+-- Opens the Roblox purchase prompt for an item id (used by the hotbar).
+function ShopController:Prompt(itemId: string)
+	local item = Shop.ById[itemId]
+	if item then
+		if item.RobloxId == 0 then
+			UIController:Toast("Shop.Soon")
+		else
+			prompt(item)
+		end
+	end
 end
 
 function ShopController:Toggle()

@@ -135,3 +135,9 @@ Pets.Item.compass_dragon.Name,Compass Dragon,Pet name,,Compass Dragon,Цирку
 Settings.ShowPets,Other pets,Settings row: show the pets of other players,,Other pets,Питомцы других
 Club.PlotSign,{name}'s Club,Sign above a club plot with its owner,,{name}'s Club,Клуб: {name}
 Club.PlotFree,Free plot,Sign above an unclaimed club plot,,Free plot,Свободный участок
+Hotbar.Boots,Boots,"Hotbar slot: Spring Boots owned, switched off",,Boots,Пружина
+Hotbar.BootsOn,Boots ON,Hotbar slot: Spring Boots switched on,,Boots ON,Пружина вкл
+Hotbar.BootsBuy,Get boots,Hotbar slot: Spring Boots not owned yet (tap to buy),,Get boots,Купить
+Hotbar.Skip,Skip,Hotbar slot: skip stage,,Skip,Пропуск
+Hotbar.Pet,Pet,Hotbar slot: pets,,Pet,Питомец
+Hotbar.Style,Style,Hotbar slot: trail and finish effect (opens the shop),,Style,Стиль
