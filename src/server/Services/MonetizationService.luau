@@ -21,6 +21,7 @@ local ObstacleDash = require(script.Parent.Minigames.ObstacleDash)
 local MonetizationService = {}
 
 local RECEIPT_WAIT_SEC = 10
+local BOOT_LIFT = 0.7 -- studs the spring boots add under each foot
 local PASS_RECHECKS = 3
 
 local TRAIL_NAME = "ShopTrail"
@@ -76,16 +77,16 @@ local function applyBoots(character: Model, on: boolean)
 					weld.Parent = part
 				end
 				-- cylinders have their axis on X; Size = (height, diameter, diameter)
-				piece(Vector3.new(0.18, 1.5, 1.5), -0.1, Color3.fromRGB(255, 205, 60), Enum.Material.Metal)
-				for i = 1, 3 do
+				piece(Vector3.new(0.15, 1.5, 1.5), -0.08, Color3.fromRGB(255, 205, 60), Enum.Material.Metal)
+				for i = 1, 2 do
 					piece(
-						Vector3.new(0.1, 1.15, 1.15),
-						-0.1 - i * 0.2,
+						Vector3.new(0.08, 1.0, 1.0),
+						-0.08 - i * 0.17,
 						Color3.fromRGB(215, 220, 235),
 						Enum.Material.Metal
 					)
 				end
-				piece(Vector3.new(0.22, 1.6, 1.6), -0.85, Color3.fromRGB(235, 70, 80), Enum.Material.SmoothPlastic)
+				piece(Vector3.new(0.16, 1.5, 1.5), -0.58, Color3.fromRGB(235, 70, 80), Enum.Material.SmoothPlastic)
 				boot.Parent = foot
 			end
 		end
@@ -105,6 +106,13 @@ local function applyEffects(player: Player)
 		-- Humanoids jump by JumpPower unless UseJumpPower is off, so set the power (JumpHeight alone did nothing).
 		humanoid.UseJumpPower = true
 		humanoid.JumpPower = if springOn then Shop.SpringJumpPower else Shop.DefaultJumpPower
+		-- The boots lengthen the legs: lift the body by their height so they stand on the floor, not in it.
+		local base = humanoid:GetAttribute("BaseHipHeight")
+		if type(base) ~= "number" then
+			base = humanoid.HipHeight
+			humanoid:SetAttribute("BaseHipHeight", base)
+		end
+		humanoid.HipHeight = (base :: number) + (if springOn then BOOT_LIFT else 0)
 	end
 	applyBoots(character, springOn)
 	local root = character:FindFirstChild("HumanoidRootPart")
