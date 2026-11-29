@@ -143,3 +143,8 @@ Hotbar.Pet,Pet,Hotbar slot: pets,,Pet,Питомец
 Hotbar.Style,Style,Hotbar slot: trail and finish effect (opens the shop),,Style,Стиль
 Aura.Label,AURA {aura},Aura counter above a player,,AURA {aura},АУРА {aura}
 Banner.Aura,AURA +{gain},Banner: Aura gained by finishing faster,,AURA +{gain},АУРА +{gain}
+Music.Track.calm,Calm,Name of the calm background track,,Calm,Спокойно
+Music.Track.phonk,Phonk,Name of the phonk-style background track,,Phonk,Фонк
+Music.Track.lofi,Lofi,Name of the lofi background track,,Lofi,Лоуфай
+Music.Track.chiptune,Pixel,Name of the chiptune background track,,Pixel,Пиксель
+Music.Changed,Music: {name},Toast after switching the background music,,Music: {name},Музыка: {name}

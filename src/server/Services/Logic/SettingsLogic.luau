@@ -1,9 +1,10 @@
 --!strict
 -- Pure settings update logic (docs/ARCHITECTURE.md 6.1 UpdateSettings, TEST_PLAN X-06).
--- The client sends a table of changes; only the five known keys with valid values get through,
+-- The client sends a table of changes; only the six known keys with valid values get through,
 -- volumes are clamped to 0..1, everything else is dropped.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Music = require(ReplicatedStorage.Shared.Config.Music)
 local PlayerDataTypes = require(ReplicatedStorage.Shared.Types.PlayerData)
 
 export type Changes = {
@@ -12,6 +13,7 @@ export type Changes = {
 	Language: PlayerDataTypes.Language?,
 	ReducedMotion: boolean?,
 	ShowPets: boolean?,
+	MusicTrack: string?,
 }
 
 local LANGUAGES: { [string]: boolean } = { auto = true, en = true, ru = true }
@@ -52,6 +54,10 @@ function SettingsLogic.sanitize(input: any): Changes
 	if type(reduced) == "boolean" then
 		out.ReducedMotion = reduced
 	end
+	local track = rawget(input, "MusicTrack")
+	if type(track) == "string" and Music.ById[track] ~= nil then
+		out.MusicTrack = track
+	end
 	local showPets = rawget(input, "ShowPets")
 	if type(showPets) == "boolean" then
 		out.ShowPets = showPets
@@ -80,6 +86,9 @@ function SettingsLogic.apply(data: PlayerDataTypes.PlayerData, changes: Changes)
 	end
 	if changes.ShowPets ~= nil then
 		settings.ShowPets = changes.ShowPets
+	end
+	if changes.MusicTrack ~= nil then
+		settings.MusicTrack = changes.MusicTrack
 	end
 end
 

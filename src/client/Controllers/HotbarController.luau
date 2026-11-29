@@ -4,11 +4,13 @@
 --   2 Skip: how many skips you hold; tap during a run to skip to the next checkpoint
 --   3 Pet: your equipped pet; tap to open the pets screen
 --   4 Style: trail and finish effect; tap to open the shop
--- Keys 1-4 do the same on a keyboard. Only intents go to the server; it owns every item (docs/ECONOMY.md 9).
+--   5 Music: tap to switch to the next background track (the choice is saved in Settings)
+-- Keys 1-5 do the same on a keyboard. Only intents go to the server; it owns every item (docs/ECONOMY.md 9).
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
+local Music = require(ReplicatedStorage.Shared.Config.Music)
 local Pets = require(ReplicatedStorage.Shared.Config.Pets)
 local Components = require(script.Parent.Parent.UI.Components)
 local Juice = require(script.Parent.Parent.UI.Juice)
@@ -167,7 +169,7 @@ end
 
 local function render()
 	local data = snapshot()
-	if #slots < 4 then
+	if #slots < 5 then
 		return
 	end
 	local shop = if data then data.Shop else nil
@@ -198,6 +200,11 @@ local function render()
 	local style = slots[4]
 	style.caption.Text = L("Hotbar.Style")
 	style.badge.Text = ""
+	-- 5: Music
+	local music = slots[5]
+	local trackId = if data then data.Settings.MusicTrack else Music.Default
+	music.caption.Text = L(`Music.Track.{trackId}`)
+	music.badge.Text = ""
 end
 
 local function onBoots()
@@ -226,8 +233,20 @@ local function onSkip()
 	end
 end
 
+local function onMusic()
+	local data = snapshot()
+	if data == nil then
+		return
+	end
+	local nextId = Music.nextId(data.Settings.MusicTrack)
+	if nextId ~= data.Settings.MusicTrack then
+		Net.fireServer("UpdateSettings", { MusicTrack = nextId })
+		UIController:Toast("Music.Changed", { name = L(`Music.Track.{nextId}`) })
+	end
+end
+
 local function build(canvas: Frame)
-	local width = 4 * SLOT_SIZE + 3 * SLOT_GAP
+	local width = 5 * SLOT_SIZE + 4 * SLOT_GAP
 	local bar = Instance.new("Frame")
 	bar.Name = "Hotbar"
 	bar.BackgroundTransparency = 1
@@ -245,10 +264,12 @@ local function build(canvas: Frame)
 		slotButton(4, bar, function()
 			ShopController:Toggle()
 		end),
+		slotButton(5, bar, onMusic),
 	}
 	drawSpring(slots[1].icon)
 	drawText(slots[2].icon, "»", 38, Color3.fromRGB(120, 255, 160))
 	drawText(slots[4].icon, "★", 34, Color3.fromRGB(255, 205, 60))
+	drawText(slots[5].icon, "♪", 36, Color3.fromRGB(120, 200, 255))
 	local plus = Components.label({
 		Name = "Plus",
 		Size = UDim2.fromScale(1, 1),
@@ -287,6 +308,7 @@ function HotbarController:Start()
 		[Enum.KeyCode.Four] = function()
 			ShopController:Toggle()
 		end,
+		[Enum.KeyCode.Five] = onMusic,
 	}
 	UserInputService.InputBegan:Connect(function(input: InputObject, processed: boolean)
 		if processed then
@@ -299,7 +321,8 @@ function HotbarController:Start()
 				then 1
 				elseif input.KeyCode == Enum.KeyCode.Two then 2
 				elseif input.KeyCode == Enum.KeyCode.Three then 3
-				else 4
+				elseif input.KeyCode == Enum.KeyCode.Four then 4
+				else 5
 			Juice.pop(slots[slotIndex].frame, 0.92, 0.2)
 		end
 	end)
