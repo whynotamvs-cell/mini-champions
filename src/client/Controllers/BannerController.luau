@@ -220,6 +220,9 @@ local function onDashEvent(event: DashController.DashEvent)
 		end
 		if event.valid == true then
 			ribbon(L("Banner.Finish"), Color3.fromRGB(255, 190, 40), 380)
+			if type(event.auraGain) == "number" and event.auraGain > 0 then
+				ribbon(L("Banner.Aura", { gain = event.auraGain }), Color3.fromRGB(150, 90, 235), 400)
+			end
 			if event.newBest == true then
 				ribbon(L("Banner.NewRecord"), Color3.fromRGB(230, 70, 170), 420)
 			end

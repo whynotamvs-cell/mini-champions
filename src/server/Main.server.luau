@@ -19,6 +19,7 @@ local SERVICE_ORDER: { string } = {
 	"TutorialService",
 	"MonetizationService",
 	"PetService",
+	"AuraService",
 	"BoardService",
 	"SettingsService",
 	"EmoteService",

@@ -25,6 +25,7 @@ local CONTROLLER_ORDER: { string } = {
 	"PetsMenuController",
 	"HotbarController",
 	"PetController",
+	"AuraController",
 	"FallController",
 	"SettingsController",
 	"EmoteController",

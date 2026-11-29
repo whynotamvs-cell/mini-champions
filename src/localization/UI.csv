@@ -141,3 +141,5 @@ Hotbar.BootsBuy,Get boots,Hotbar slot: Spring Boots not owned yet (tap to buy),,
 Hotbar.Skip,Skip,Hotbar slot: skip stage,,Skip,Пропуск
 Hotbar.Pet,Pet,Hotbar slot: pets,,Pet,Питомец
 Hotbar.Style,Style,Hotbar slot: trail and finish effect (opens the shop),,Style,Стиль
+Aura.Label,AURA {aura},Aura counter above a player,,AURA {aura},АУРА {aura}
+Banner.Aura,AURA +{gain},Banner: Aura gained by finishing faster,,AURA +{gain},АУРА +{gain}
