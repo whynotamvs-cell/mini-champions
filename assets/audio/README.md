@@ -26,3 +26,7 @@
 3. Впишите `asset = "rbxassetid://<id>"` в `src/shared/Config/Music.luau`. Пока `asset = ""`, музыки нет.
 
 Громкость регулируется ползунком «Музыка» в настройках (`SoundGroup` `Music`).
+
+## Выбор музыки (stage 4)
+
+Кроме `music.wav` («calm») есть три своих трека, сгенерированные `tools/gen_music_styles.py` (нужен numpy): `phonk.wav` («Phonk Drift», 140 BPM), `lofi.wav` («Lofi Desk», 80 BPM) и `chiptune.wav` («Pixel Dash», 130 BPM). Загружены как Audio в релизный опыт, id — в `src/shared/Config/Music.luau`; игрок переключает их кнопкой 5 на панели предметов. Это наша музыка без сэмплов и чужих записей; стили названы жанрами, узнаваемых мелодий нет.

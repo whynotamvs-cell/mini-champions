@@ -5,7 +5,7 @@
 export type Migration = (data: any) -> any
 export type Status = "ok" | "newer" | "error"
 
-local CURRENT_VERSION = 5
+local CURRENT_VERSION = 6
 
 local MIGRATIONS: { [number]: Migration } = {
 	-- v1 -> v2 (second track): a record for Keyboard Dash. Existing data is never touched.
@@ -48,6 +48,13 @@ local MIGRATIONS: { [number]: Migration } = {
 	[4] = function(data: any): any
 		if type(data.Settings) == "table" and data.Settings.ShowPets == nil then
 			data.Settings.ShowPets = true
+		end
+		return data
+	end,
+	-- v5 -> v6 (music choice): the calm track, which every player already hears; existing data is never touched.
+	[5] = function(data: any): any
+		if type(data.Settings) == "table" and data.Settings.MusicTrack == nil then
+			data.Settings.MusicTrack = "calm"
 		end
 		return data
 	end,

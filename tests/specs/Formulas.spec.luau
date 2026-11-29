@@ -68,4 +68,37 @@ describe("Formulas.upgradePrice", function()
 	end)
 end)
 
+describe("Formulas Aura", function()
+	it("is 0 without a finish and 100..1000 between the Silver limit and the minimum time", function()
+		expect(Formulas.auraForTime(0, "desk")).toBe(0)
+		expect(Formulas.auraForTime(175_000, "desk")).toBe(100) -- Silver limit
+		expect(Formulas.auraForTime(400_000, "desk")).toBe(100) -- slower than Silver: still 100
+		expect(Formulas.auraForTime(75_000, "desk")).toBe(1000) -- the anti-cheat minimum
+		expect(Formulas.auraForTime(30_000, "desk")).toBe(1000) -- faster is impossible, but never above 1000
+	end)
+
+	it("rises as the time falls", function()
+		local slow = Formulas.auraForTime(150_000, "desk")
+		local fast = Formulas.auraForTime(100_000, "desk")
+		expect(fast > slow).toBe(true)
+		expect(slow > 100).toBe(true)
+	end)
+
+	it("uses the limits of its own track", function()
+		-- 150 s is Silver-ish on keys (165 s) but gold-ish on desk (140 s): the numbers differ per track
+		expect(Formulas.auraForTime(150_000, "keys") ~= Formulas.auraForTime(150_000, "desk")).toBe(true)
+	end)
+
+	it("sums the best times of every track and maps totals to four tiers", function()
+		local data: any = { Minigames = { DeskDash = { BestTimeMs = 75_000 }, KeyDash = { BestTimeMs = 0 } } }
+		expect(Formulas.auraTotal(data)).toBe(1000)
+		data.Minigames.KeyDash.BestTimeMs = 70_000
+		expect(Formulas.auraTotal(data)).toBe(2000)
+		expect(Formulas.auraTier(0)).toBe(1)
+		expect(Formulas.auraTier(200)).toBe(2)
+		expect(Formulas.auraTier(700)).toBe(3)
+		expect(Formulas.auraTier(1400)).toBe(4)
+	end)
+end)
+
 return nil

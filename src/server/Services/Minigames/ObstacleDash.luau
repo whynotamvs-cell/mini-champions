@@ -10,6 +10,7 @@ local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Dash = require(ReplicatedStorage.Shared.Config.Dash)
+local Formulas = require(ReplicatedStorage.Shared.Utilities.Formulas)
 local Tracks = require(ReplicatedStorage.Shared.Config.Tracks)
 local HazardLogic = require(ReplicatedStorage.Shared.Utilities.HazardLogic)
 local PlayerDataTypes = require(ReplicatedStorage.Shared.Types.PlayerData)
@@ -207,6 +208,10 @@ local function reward(player: Player, run: DashRun.Run)
 		end
 	end
 
+	local afterData = PlayerDataService:Get(player)
+	local auraBefore = if before then Formulas.auraTotal(before) else 0
+	local auraAfter = if afterData then Formulas.auraTotal(afterData) else auraBefore
+
 	TelemetryService:Progression(player, "Complete", nil, track.Progression)
 	TelemetryService:Custom(player, "DashFinishTimeSec", timeMs / 1000, { track = track.Id })
 	TelemetryService:Custom(
@@ -223,6 +228,8 @@ local function reward(player: Player, run: DashRun.Run)
 		medal = medal,
 		stars = starsTotal,
 		newBest = isNewBest(),
+		aura = auraAfter,
+		auraGain = auraAfter - auraBefore,
 		firstMedals = firstMedals,
 	})
 	ObstacleDash.Finished:Fire(

@@ -5,6 +5,7 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Economy = require(ReplicatedStorage.Shared.Config.Economy)
+local Music = require(ReplicatedStorage.Shared.Config.Music)
 local Pets = require(ReplicatedStorage.Shared.Config.Pets)
 local Shop = require(ReplicatedStorage.Shared.Config.Shop)
 local Tracks = require(ReplicatedStorage.Shared.Config.Tracks)
@@ -220,6 +221,12 @@ local function run(data: any, repair: boolean): { string }
 		end
 		boolean(ctx, settings, "ReducedMotion", false, "Settings.ReducedMotion")
 		boolean(ctx, settings, "ShowPets", true, "Settings.ShowPets")
+		if type(settings.MusicTrack) ~= "string" or Music.ById[settings.MusicTrack] == nil then
+			table.insert(ctx.issues, "Settings.MusicTrack: unknown track")
+			if repair then
+				settings.MusicTrack = Music.Default
+			end
+		end
 	end
 
 	local meta = ensureTable(ctx, data, "Meta", Template.Meta, "Meta")

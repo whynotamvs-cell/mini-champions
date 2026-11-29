@@ -2,6 +2,7 @@
 -- Pure formulas derived from Config.Economy. No Roblox services, no side effects.
 
 local Economy = require(script.Parent.Parent.Config.Economy)
+local Tracks = require(script.Parent.Parent.Config.Tracks)
 local PlayerDataTypes = require(script.Parent.Parent.Types.PlayerData)
 
 type Medal = PlayerDataTypes.Medal
@@ -50,6 +51,43 @@ function Formulas.medalForTime(timeMs: number, trackId: string?): Medal
 		return "Silver" :: Medal
 	end
 	return "Bronze" :: Medal
+end
+
+-- Aura of one track from the best finish time: 100 for a slow counted finish (Silver limit or slower), up to
+-- 1000 at the anti-cheat minimum time. A pure function of the best time, so it cannot be farmed by repeating
+-- runs and is lost only by never finishing. 0 when the track has no finish yet.
+function Formulas.auraForTime(timeMs: number, trackId: string): number
+	if timeMs ~= timeMs or timeMs <= 0 then
+		return 0
+	end
+	local timing = (Economy.Tracks :: any)[trackId] or Economy.DashTiming
+	local span = timing.SilverMaxMs - timing.MinValidTimeMs
+	local t = math.clamp((timing.SilverMaxMs - timeMs) / span, 0, 1)
+	return 100 + math.floor(900 * t)
+end
+
+-- Total Aura of a player: the sum over every track of the Aura of the best time.
+function Formulas.auraTotal(data: any): number
+	local total = 0
+	for _, trackId in Tracks.Order do
+		local record = data.Minigames[Tracks.ById[trackId].DataKey]
+		if record then
+			total += Formulas.auraForTime(record.BestTimeMs, trackId)
+		end
+	end
+	return total
+end
+
+-- Aura tier 1..4 (grey, blue, purple, gold) for the colour of the counter above a player.
+function Formulas.auraTier(total: number): number
+	if total >= 1400 then
+		return 4
+	elseif total >= 700 then
+		return 3
+	elseif total >= 200 then
+		return 2
+	end
+	return 1
 end
 
 -- Price of upgrade `index` (1-based), or nil when the index does not exist.

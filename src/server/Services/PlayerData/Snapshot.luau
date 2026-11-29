@@ -42,6 +42,7 @@ function Snapshot.build(data: PlayerDataTypes.PlayerData): PlayerDataTypes.Clien
 			Language = data.Settings.Language,
 			ReducedMotion = data.Settings.ReducedMotion,
 			ShowPets = data.Settings.ShowPets,
+			MusicTrack = data.Settings.MusicTrack,
 		},
 	}
 end
